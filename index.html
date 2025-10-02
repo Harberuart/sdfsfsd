@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>STU ART CREATIVE DESIGN LLC — Specialized Design Services</title>
+  <meta name="description" content="STU ART CREATIVE DESIGN LLC provides specialized design services for professional, scientific, and technical organizations: brand systems, UI/UX for data-heavy tools, and marketing design that converts." />
+  <style>
+    /* -------------------- Reset & Base -------------------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; color: #111827; background: #ffffff; line-height: 1.6; }
+    img { max-width: 100%; display: block; }
+    a { color: #0ea5e9; text-decoration: none; }
+    h1, h2, h3 { line-height: 1.25; margin: 0 0 .5rem; }
+    p { margin: 0 0 1rem; }
+    :root {
+      --ink: #0f172a;            /* slate-900 */
+      --muted: #475569;          /* slate-600 */
+      --bg: #ffffff;             /* white */
+      --primary: #2563eb;        /* blue-600 */
+      --primary-ink: #ffffff;    /* white */
+      --ring: #93c5fd;           /* blue-300 */
+      --surface: #0b1220;        /* dark hero */
+      --card: #f8fafc;           /* slate-50 */
+      --accent: #22c55e;         /* green-500 */
+      --soft: #e2e8f0;           /* slate-200 */
+    }
+
+    /* -------------------- Layout -------------------- */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .stack { display: grid; gap: 1rem; }
+    .grid { display: grid; gap: 2rem; }
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    @media (max-width: 960px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+    }
+
+    /* -------------------- Header -------------------- */
+    header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,.85); backdrop-filter: blur(8px); border-bottom: 1px solid #e5e7eb; }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .brand { display: inline-flex; align-items: center; gap: .5rem; font-weight: 800; color: var(--ink); letter-spacing: .5px; }
+    .brand-mark { width: 28px; height: 28px; border-radius: 6px; background: linear-gradient(135deg, var(--primary), #06b6d4); box-shadow: 0 6px 12px rgba(37, 99, 235, .25); }
+    .menu { display: flex; gap: 1rem; align-items: center; font-weight: 600; }
+    .menu a { color: var(--muted); }
+    .cta { padding: .6rem 1rem; background: var(--primary); color: var(--primary-ink); border-radius: 10px; font-weight: 700; box-shadow: 0 8px 18px rgba(37,99,235,.25); }
+
+    /* -------------------- Hero -------------------- */
+    .hero { background: radial-gradient(1000px 600px at 10% -10%, #e2f2ff 10%, transparent 60%),
+                         radial-gradient(800px 500px at 100% 10%, #d9fbe5 10%, transparent 60%),
+                         var(--surface);
+            color: #e5edff; padding: 96px 0 72px; position: relative; overflow: hidden; }
+    .hero h1 { font-size: clamp(2rem, 3.4vw, 3.25rem); color: #f8fafc; }
+    .hero p { color: #cbd5e1; max-width: 760px; }
+    .hero .badge { display: inline-block; background: rgba(239,246,255,.08); border: 1px solid rgba(148,163,184,.3); padding: .4rem .7rem; border-radius: 999px; color: #cbd5e1; font-weight: 600; margin-bottom: 1rem; }
+    .hero-figure { position: absolute; inset: auto -120px -160px auto; width: 600px; height: 600px; opacity: .08; filter: blur(1px); pointer-events: none; }
+
+    /* -------------------- Sections -------------------- */
+    section { padding: 72px 0; }
+    .section-head { margin-bottom: 1.25rem; }
+    .eyebrow { color: var(--primary); font-weight: 800; text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; }
+    .kicker { font-size: clamp(1.4rem, 2.6vw, 2rem); color: var(--ink); }
+    .lede { color: var(--muted); max-width: 800px; }
+
+    /* -------------------- Cards -------------------- */
+    .card { background: var(--card); border: 1px solid var(--soft); border-radius: 16px; padding: 1.25rem; box-shadow: 0 6px 12px rgba(2,6,23,.04); }
+    .chip { display: inline-block; padding: .25rem .6rem; border-radius: 999px; background: #eef2ff; color: #3730a3; font-weight: 700; font-size: .75rem; }
+
+    /* -------------------- Media blocks -------------------- */
+    .photo { position: relative; border-radius: 18px; overflow: hidden; border: 1px solid var(--soft); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; aspect-ratio: 16/9; }
+    .overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(2,6,23,.0), rgba(2,6,23,.65)); color: #fff; display: grid; align-items: end; padding: 1rem; }
+
+    /* -------------------- Lists -------------------- */
+    .tick { display: grid; gap: .75rem; }
+    .tick li { display: grid; grid-template-columns: 28px 1fr; gap: .75rem; align-items: start; }
+    .tick svg { margin-top: 3px; }
+
+    /* -------------------- Process -------------------- */
+    .steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+    .step { position: relative; padding: 1.25rem; border: 1px dashed var(--soft); border-radius: 16px; background: #ffffff; }
+    .step::before { counter-increment: step; content: counter(step); position: absolute; top: -12px; left: -12px; width: 36px; height: 36px; border-radius: 999px; background: var(--primary); color: white; display: grid; place-items: center; font-weight: 800; box-shadow: 0 10px 20px rgba(37,99,235,.25); }
+    .arrow { display: none; }
+    @media (min-width: 961px) {
+      .arrow { display: block; height: 2px; background: linear-gradient(90deg, var(--soft), var(--primary)); align-self: center; }
+      .steps { grid-template-columns: 1fr 40px 1fr 40px 1fr; }
+    }
+
+    /* -------------------- Form -------------------- */
+    .form { display: grid; gap: 1rem; }
+    .input, textarea, select { width: 100%; padding: .9rem 1rem; border: 1px solid var(--soft); border-radius: 12px; font: inherit; background: #fff; }
+    .input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ring); box-shadow: 0 0 0 4px rgba(147,197,253,.35); }
+    .btn { padding: .9rem 1.2rem; border: 0; border-radius: 12px; background: var(--primary); color: white; font-weight: 800; cursor: pointer; }
+
+    /* -------------------- Footer -------------------- */
+    footer { padding: 40px 0 80px; color: var(--muted); border-top: 1px solid #e5e7eb; }
+
+    /* -------------------- Utility -------------------- */
+    .muted { color: var(--muted); }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .spacer { height: 1px; background: var(--soft); margin: 40px 0; }
+      
+    /* -------------------- Notifications -------------------- */
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px); background: var(--ink); color: #fff; padding: .85rem 1rem; border-radius: 12px; box-shadow: 0 12px 28px rgba(2,6,23,.25); opacity: 0; pointer-events: none; transition: opacity .25s ease, transform .25s ease; z-index: 1000; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <!-- ==================== Header ==================== -->
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="STU ART CREATIVE DESIGN LLC">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>STU ART Creative Design</span>
+      </a>
+      <nav class="menu" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#work">Showcase</a>
+        <a href="#process">Process</a>
+        <a href="#contact" class="cta">Start a Project</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ==================== Hero (Главный экран) ==================== -->
+  <main id="top" class="hero">
+    <div class="container">
+      <div class="stack">
+        <span class="badge">Specialized Design for Professional, Scientific & Technical Teams</span>
+        <h1>We turn complex products into clear experiences that win trust and drive measurable outcomes.</h1>
+        <p>STU ART CREATIVE DESIGN LLC partners with regulated industries, venture‑backed startups, and labs to deliver brand systems, data‑rich UI/UX, and performance‑driven marketing design. Based in Florida, working worldwide.</p>
+        <div class="stack" style="gap:.25rem;">
+          <div class="muted mono">916 66TH St NW, Bradenton, FL 34209 • <a href="mailto:info@finelinedesignstudio.info">info@finelinedesignstudio.info</a></div>
+        </div>
+      </div>
+      <svg class="hero-figure" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" x2="1" y1="0" y2="1">
+            <stop offset="0%" stop-color="#60a5fa"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <circle cx="100" cy="100" r="90" fill="url(#g)" />
+        <rect x="70" y="70" width="60" height="60" rx="16" fill="#a5b4fc" opacity=".6" />
+        <path d="M20 120 C 60 20, 140 180, 180 80" stroke="#7dd3fc" stroke-width="6" fill="none" opacity=".6"/>
+      </svg>
+    </div>
+  </main>
+
+  <!-- ==================== About (Про нас) ==================== -->
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Who We Are</div>
+        <h2 class="kicker">Design, engineered for evidence.</h2>
+        <p class="lede">We combine brand strategy, interface craftsmanship, and applied research to ship design that holds up in audits, sales calls, and real‑world usage.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <p>Founded in Florida, STU ART CREATIVE DESIGN LLC serves professional, scientific, and technical organizations that need clarity without the fluff. We build systems—visual, verbal, and operational—that scale from seed stage to enterprise.</p>
+          <p>Our sweet spot is taking complex, high‑stakes ideas (think regulated fintech, medical devices, climate analytics, logistics SaaS) and making them legible to users, buyers, and regulators.</p>
+          <p>Every deliverable is benchmarked against business outcomes: time‑to‑value, sales enablement, activation, and retention—not just aesthetics.</p>
+          <p>We work as an embedded partner: interviewing domain experts, instrumenting experiments, and co‑creating with engineering and marketing ops to keep shipping frictionless.</p>
+          <p>Security, accessibility, and compliance are considered day one. WCAG, HIPAA/PHI handling, SOC 2 language framing—we speak the language so you don’t have to.</p>
+          <p>Tooling we love: Figma design systems, Miro/Jam for discovery, Notion for docs, and lightweight Design Ops automations that keep teams aligned.</p>
+        </div>
+        <div class="card">
+          <ul class="tick">
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Regulated‑industry fluency.</strong> We translate complex requirements into clear artifacts: labeling guides, brand governance, design tokens, and audit‑ready documentation.</div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Evidence over opinions.</strong> We favor instrumented tests, usability sessions, and analytics hooks to validate design decisions and reduce rework.</div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Senior hands only.</strong> No bait‑and‑switch. Your project is staffed by senior designers with deep domain context, not an ever‑changing bench.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Services (Сервисы) ==================== -->
+  <section id="services">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">What We Build</div>
+        <h2 class="kicker">Specialized services for teams that ship.</h2>
+        <p class="lede">Three engagement types that cover brand, product, and growth—each delivered with measurable outcomes.</p>
+      </div>
+
+      <div class="grid grid-3">
+        <!-- Service 1 -->
+        <article class="card">
+          <span class="chip">Brand & Identity Systems</span>
+          <h3>Regulated‑ready brand systems</h3>
+          <p>We design identity systems that scale across product, marketing, and documentation in high‑trust categories (fintech, healthcare, climate). Governance guides, component libraries, and multi‑language kits included.</p>
+          <p>Expect audit‑friendly typography, color contrast that meets WCAG 2.2 AA, and templates for proposals, data sheets, and investor decks.</p>
+          <p>Outcome: a brand that accelerates sales and survives due diligence.</p>
+        </article>
+
+        <!-- Service 2 -->
+        <article class="card">
+          <span class="chip">UI/UX for B2B SaaS & Data Tools</span>
+          <h3>Data‑rich interfaces users actually adopt</h3>
+          <p>We craft dashboards, model explainers, and workflows for technical users—operators, analysts, clinicians—balancing density with clarity.</p>
+          <p>Design tokens, accessibility checks, and dev‑ready specs are shipped alongside interactive prototypes for faster handoff.</p>
+          <p>Outcome: reduced onboarding time, higher task success, and support tickets that disappear.</p>
+        </article>
+
+        <!-- Service 3 -->
+        <article class="card">
+          <span class="chip">Marketing Design & SEO Content</span>
+          <h3>Creative that ranks and converts</h3>
+          <p>From product storytelling to SEM landing pages, we pair design with search intent. Content design frameworks ensure clarity; components make iterating easy for growth teams.</p>
+          <p>We wire analytics, schema, and performance budgets into the design process so launches are fast and measurable.</p>
+          <p>Outcome: pipeline lift without sacrificing brand integrity.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Photo / Feature Block A (Блок 4) ==================== -->
+  <section id="work" aria-labelledby="showcaseA">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Inside the Studio</div>
+        <h2 id="showcaseA" class="kicker">How we’re different in practice.</h2>
+        <p class="lede">Not slogans—operational advantages that our clients feel in week one.</p>
+      </div>
+      <div class="grid grid-2">
+        <figure class="photo">
+          <img src="https://images.unsplash.com/photo-1557804506-669a67965ba0?q=80&w=1400&auto=format&fit=crop" alt="Designers collaborating over a data‑heavy interface on a large screen" />
+          <figcaption class="overlay">
+            <div>
+              <h3>Why Partner with Us</h3>
+              <p>We document decisions, annotate risk, and leave you with living systems—so momentum continues after launch.</p>
+            </div>
+          </figcaption>
+        </figure>
+        <div class="card">
+          <h3>What sets us apart</h3>
+          <ul class="tick">
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Technical literacy.</strong> We talk APIs, model outputs, and data lineage with engineers, then translate that into UI states and copy that make sense to end users.</div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Research depth.</strong> We run contextual inquiries, competitor teardowns, and content audits to ground design in reality—not guesswork.</div>
+            </li>
+            <li>
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M20 6L9 17l-5-5" stroke="#22c55e" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <div><strong>Scalable systems.</strong> Tokenized design libraries and content models make multi‑team collaboration and localization straightforward.</div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Photo / Feature Block B (Блок 5) ==================== -->
+  <section aria-labelledby="showcaseB">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Deep Dive</div>
+        <h2 id="showcaseB" class="kicker">Data‑Rich Interface Design (spotlight).</h2>
+        <p class="lede">A closer look at how we approach complex, high‑density products.</p>
+      </div>
+      <div class="grid grid-2">
+        <div class="card">
+          <h3>Approach</h3>
+          <p>We start with high‑value tasks: the three jobs that justify your product’s existence. Then we map inputs/outputs, error states, and required explanations (tooltips, empty states, model confidence) to keep users oriented.</p>
+          <p>For decision‑support UIs, we favor progressive disclosure: summaries first, drill‑down second, provenance on demand. We design native loading states and placeholders to avoid layout shift.</p>
+          <p>Hand‑off includes state diagrams, interaction notes, and QA checklists. We pair with engineering to align tokens and ensure runtime parity with Figma.</p>
+        </div>
+        <figure class="photo">
+          <img src="https://www.shutterstock.com/image-photo/two-businesspeople-accountant-team-analyzing-600nw-2443676383.jpg" alt="Closeup of a dashboard with charts and data tables on a laptop" />
+          <figcaption class="overlay">
+            <div>
+              <h3>Mission & Vision</h3>
+              <p>Make complex products feel simple. Prove business value with design. Leave teams with the tools—and confidence—to keep iterating.</p>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="spacer"></div>
+
+      <div class="grid grid-3">
+        <article class="card">
+          <h3>Our Solutions</h3>
+          <p>Design systems & token architecture • Accessibility modernization (WCAG 2.2) • Product messaging & model explainers • Sales enablement kits • Performance‑oriented landing pages</p>
+        </article>
+        <article class="card">
+          <h3>Why Choose Us</h3>
+          <p><strong>Compliance‑ready by default</strong> (contrast, copy, disclosures) • <strong>Measurable outcomes</strong> (activation, win rate) • <strong>Senior expertise</strong> on every engagement</p>
+        </article>
+        <article class="card">
+          <h3>Advantages</h3>
+          <p>Short feedback loops • Annotated prototypes • Decision logs • Clear ownership • Design Ops playbooks tailored to your stack</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Process (Как мы работаем) ==================== -->
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">How We Work</div>
+        <h2 class="kicker">A three‑stage path to shipping.</h2>
+        <p class="lede">Fast starts, clear artifacts, and zero surprises. Each stage ends with a decision meeting and ready‑to‑use deliverables.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step">
+          <h3>1) Discover</h3>
+          <p>Interviews, data review, and goal framing. We align on success metrics and identify the three highest‑leverage tasks for users.</p>
+          <p>Deliverables: brief, IA sketch, success KPIs, and risk log.</p>
+        </article>
+        <div class="arrow"></div>
+        <article class="step">
+          <h3>2) Design</h3>
+          <p>Interactive prototypes, content models, and tokenized components. We validate flows with 3–5 target users and refine based on evidence.</p>
+          <p>Deliverables: annotated prototype, content kit, and system tokens.</p>
+        </article>
+        <div class="arrow"></div>
+        <article class="step">
+          <h3>3) Deliver</h3>
+          <p>Developer‑ready specs, empty/error/loading states, and QA checklist. We pair during implementation to keep intent intact.</p>
+          <p>Deliverables: spec package, acceptance criteria, and release notes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Contact Form (Фразы для формы) ==================== -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Let’s Talk</div>
+        <h2 class="kicker">Tell us about your challenge.</h2>
+        <p class="lede">Share a few details and we’ll respond with a clear next step and a feasible starting scope.</p>
+      </div>
+
+      <form id="inquiryForm" class="grid grid-2 form"$1>
+        <div>
+          <label for="name">Your name</label>
+          <input class="input" id="name" name="name" type="text" placeholder="Jane Doe" required />
+        </div>
+        <div>
+          <label for="email">Work email</label>
+          <input class="input" id="email" name="email" type="email" placeholder="jane@company.com" required />
+        </div>
+        <div>
+          <label for="company">Company</label>
+          <input class="input" id="company" name="company" type="text" placeholder="Acme Analytics" />
+        </div>
+        <div>
+          <label for="role">Role</label>
+          <input class="input" id="role" name="role" type="text" placeholder="Head of Product" />
+        </div>
+        <div>
+          <label for="service">What do you need most?</label>
+          <select id="service" name="service">
+            <option>Brand & Identity System</option>
+            <option>UI/UX for B2B SaaS & Data Tools</option>
+            <option>Marketing Design & SEO Content</option>
+          </select>
+        </div>
+        <div>
+          <label for="budget">Budget range</label>
+          <select id="budget" name="budget">
+            <option>$10k–$25k</option>
+            <option>$25k–$50k</option>
+            <option>$50k–$100k</option>
+            <option>$100k+</option>
+          </select>
+        </div>
+        <div class="grid" style="grid-template-columns: 1fr;">
+          <label for="message">What would success look like in 90 days?</label>
+          <textarea id="message" name="message" rows="5" placeholder="e.g., launch a compliant brand refresh and reduce onboarding time in our analytics app"></textarea>
+        </div>
+        <div class="grid grid-3">
+          <div>
+            <label for="timeline">Ideal start</label>
+            <select id="timeline" name="timeline">
+              <option>ASAP</option>
+              <option>Within 30 days</option>
+              <option>In 1–3 months</option>
+              <option>Planning / exploring</option>
+            </select>
+          </div>
+          <div>
+            <label for="ref">How did you find us?</label>
+            <select id="ref" name="ref">
+              <option>Referral</option>
+              <option>Search</option>
+              <option>Social</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div>
+            <label for="nda">NDA required?</label>
+            <select id="nda" name="nda">
+              <option>No</option>
+              <option>Yes</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <button class="btn" type="submit">Send Inquiry</button>
+        </div>
+        <p class="muted">Prefer email? Write us at <a href="mailto:info@finelinedesignstudio.info">info@finelinedesignstudio.info</a>.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== Contacts (Контакты) ==================== -->
+  <footer id="footer">
+    <div class="container">
+      <h3>Contact & Headquarters</h3>
+      <p>STU ART CREATIVE DESIGN LLC</p>
+      <p>916 66TH St NW<br>Bradenton, FL, 34209‑1333<br>United States</p>
+      <p><a href="mailto:info@finelinedesignstudio.info">info@finelinedesignstudio.info</a></p>
+      <p class="muted">© <span id="year">2025</span> STU ART CREATIVE DESIGN LLC. All rights reserved.</p>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+    // Keep the year current and handle form notifications
+    document.addEventListener('DOMContentLoaded', function () {
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      const form = document.getElementById('inquiryForm');
+      const toast = document.getElementById('toast');
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message || 'Thanks! Your inquiry has been sent.';
+        toast.classList.add('show');
+        setTimeout(() => toast.classList.remove('show'), 4000);
+      }
+
+      if (form) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          // Use native HTML5 validation
+          if (!form.checkValidity()) {
+            form.reportValidity();
+            return;
+          }
+          // Simulate a successful submit; replace with actual request if needed
+          form.reset();
+          showToast('Thanks! Your inquiry has been sent.');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
